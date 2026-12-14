@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    <meta charset="utf-8">
+    <title>Lab04-1</title>
+
+    <style>
+        img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            vertical-align: middle;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="col1">
+        <p>Lab04_673380471-5 DOM Example</p>
+    </div>
+
+    <div id="col2">
+
+        <ul id="colorlist">
+            <li>Red</li>
+            <li>Green</li>
+            <li>Blue</li>
+            <li>Yellow</li>
+            <li>Grey</li>
+            <li>Black</li>
+        </ul>
+
+        <ol id="animallist">
+            <li>Dog</li>
+            <li>Cat</li>
+        </ol>
+
+    </div>
+
+    <button>Change!</button>
+
+    <script>
+
+        // Button click Event Handler
+        $("button").on("click", function(){
+
+            // 1. Change DOM Example
+            $("#col1 p").text("My Lab04_673380471-5 jQuery DOM Example");
+
+            // 2. Change text color
+            $("#colorlist li").each(function(){
+
+                let color = $(this).text().toLowerCase();
+
+                $(this).css("color", color);
+
+            });
+
+            // 3. Change Dog and Cat into images
+            $("#animallist li").eq(0).html(
+                '<img src="https://rspcaqld2.cdn.salesforce-experience.com/cms/delivery/media/MCJH4QZ7V6KJE45BCBLP34U2RWHU?oid=00D5g00000GWKA4&channelId=0apMp00000004Ev" alt="Dog">'
+            );
+
+            $("#animallist li").eq(1).html(
+                '<img src="https://www.mordeo.org/files/uploads/2024/08/Hairy-Fluffy-Cat.jpg" alt="Cat">'
+            );
+
+            // 4. Add Pig into animal list with image
+            $("#animallist").append(
+                '<li><img src="https://t3.ftcdn.net/jpg/03/40/62/72/360_F_340627200_31t1KuNvcmqtwBgvVPek3Jqt9QGanmQg.jpg" alt="Pig"></li>'
+            );
+
+        });
+
+    </script>
+
+</body>
+</html>
