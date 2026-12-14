@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Lab03-1</title>
+
+    <style>
+        #col1, #col2 {
+            margin: 10px;
+        }
+
+        img {
+            width: 125px;
+            height: 120px;
+            object-fit: cover;
+            vertical-align: middle;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="col1">
+        <p> นายพิสิษฐ์พงศ์ หลักคำ Lab03_673380471-5 DOM Example</p>
+    </div>
+
+    <div id="col2">
+
+        <ul id="colorlist">
+            <li>Red</li>
+            <li>Green</li>
+        </ul>
+
+        <ol id="animallist">
+            <li>Dog</li>
+            <li>Cat</li>
+        </ol>
+
+    </div>
+
+    <!-- Button สำหรับสั่งทำงาน -->
+    <button onclick="changeDOM()">Click Me!</button>
+
+    <script>
+
+        function changeDOM() {
+
+            // Exercise 1: เปลี่ยนข้อความ DOM Example
+            var title = document.querySelector("#col1 p");
+
+            title.innerHTML = "ชื่อ น.ศ. - Lab03 DOM Example";
+
+
+            // Exercise 2: เปลี่ยนสี Red และ Green
+            var colorList = document.getElementById("colorlist");
+
+            colorList.children[0].style.color = "red";
+            colorList.children[1].style.color = "green";
+
+
+            // Exercise 3: เปลี่ยน Dog และ Cat เป็นรูปภาพ
+            var animalList = document.getElementById("animallist");
+
+            animalList.children[0].innerHTML =
+                '<img src="https://loremflickr.com/125/120/dog" alt="Dog">';
+
+            animalList.children[1].innerHTML =
+                '<img src="https://loremflickr.com/125/120/cat" alt="Cat">';
+
+
+            // Exercise 4: เพิ่มหนูเข้าไปในรายการ
+            var mouse = document.createElement("li");
+
+            mouse.innerHTML =
+                '<img src="https://stock.adobe.com/th/search?k=rat" alt="Mouse">';
+
+            animalList.appendChild(mouse);
+
+        }
+
+    </script>
+
+</body>
+</html>
